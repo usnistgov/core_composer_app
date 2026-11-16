@@ -79,7 +79,9 @@ class TestBuildTemplate(TestCase):
             mock_no_bucket_types
         )
         mock_get_xsd_types.return_value = mock_built_in_types
-        mock_template_api.get_by_id.return_value = MagicMock(format="XSD")
+        mock_template = MagicMock()
+        mock_template.format = "XSD"
+        mock_template_api.get_by_id.return_value = mock_template
 
         expected_context = {
             "buckets": [
@@ -166,7 +168,9 @@ class TestBuildTemplate(TestCase):
     ):
         """test_build_with_bad_template_format_returns_error_page"""
         mock_template_id = 1
-        mock_template_api.get_by_id.return_value = MagicMock(format="JSON")
+        mock_template = MagicMock()
+        mock_template.format = "JSON"
+        mock_template_api.get_by_id.return_value = mock_template
 
         response = user_views.build_template(
             self.mock_request, mock_template_id
